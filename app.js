@@ -1,3 +1,7 @@
+require('dotenv').config(); 
+const mongodb = require('./db/mongo');
+
+mongodb.initClientDbConnection();
 var createError = require('http-errors');
 var express = require('express');
 var path = require('path');
@@ -11,10 +15,6 @@ var indexRouter = require('./routes/index');
 var usersRouter = require('./routes/users');
 const catwaysRouter = require('./routes/catways');
 const reservationRouter = require('./routes/reservations');
-
-const mongodb = require('./db/mongo');
-
-mongodb.initClientDbConnection();
 
 var app = express();
 
@@ -41,6 +41,7 @@ app.use('/', indexRouter);
 app.use('/users', usersRouter);
 app.use('/catways', catwaysRouter);
 app.use('/', reservationRouter);
+
 
 // catch 404 and forward to error handler
 app.use(function(req, res, next) {

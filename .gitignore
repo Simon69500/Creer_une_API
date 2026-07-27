@@ -18,3 +18,7 @@ docs/
 # Fichiers système
 .DS_Store
 Thumbs.db
+
+
+#MongoBD
+MongoDB.text
